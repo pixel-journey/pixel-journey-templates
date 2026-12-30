@@ -5,7 +5,7 @@
 [![WAX](https://img.shields.io/badge/WAX-Antelope-blue?logo=ethereum)](https://wax.io) [![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178c6?logo=typescript)](https://www.typescriptlang.org/) [![Next.js](https://img.shields.io/badge/Next.js-15+-000000?logo=nextdotjs)](https://nextjs.org/) [![WharfKit](https://img.shields.io/badge/WharfKit-Session%20Kit-orange)](https://wharfkit.com) [![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 > **This is the single source of truth for *how we build* in the Pixel Journey organization** — including how we collaborate with specialized AI agents.
-> It defines the standards, recommended patterns, architectural principles, ecosystem overview, and AI prompt templates that keep every Px project **consistent, high-quality, educational, production-ready, and fast to develop**.
+> It defines the standards, recommended patterns, architectural principles, ecosystem overview, and AI prompt templates that keep every Px project **consistent, high-quality, educational, and fast to develop**. This repository is a **handbook**: it holds written standards, patterns and prompts. It is not a deployable app or contract, and following it does not by itself make a project production-ready.
 
 **This repo contains the instructions, standards, pattern overviews, expected shapes, and AI collaboration templates** that all other repos in the `pixel-journey` organization follow (or are actively aligning to).
 
@@ -144,7 +144,7 @@ See `AI_PROMPTS.md` for usage instructions, how to combine prompts, and the know
 
 This handbook evolves with the ecosystem. New patterns, guides, or AI specializations are added only when they prove valuable through real work.
 
-We prioritize **quality and usefulness** over trying to predict every possible need. The goal is a focused, high-signal reference that accelerates consistent, educational, production-grade Px development on WAX.
+We prioritize **quality and usefulness** over trying to predict every possible need. The goal is a focused, high-signal reference that accelerates consistent, educational Px development on WAX. Each project still needs its own tests, review and verification before it can be called production-ready.
 
 **This repo itself exemplifies the PX Perfection Standard** — comprehensive, educational, well-structured, and designed for long-term participants and AI collaborators.
 
