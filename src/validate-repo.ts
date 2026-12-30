@@ -122,13 +122,38 @@ function validateCiWorkflow(repoRoot: string, errors: string[]): void {
   );
   const combined = runCommands.join("\n");
 
-  if (!/\bnpm ci\b/.test(combined)) {
-    errors.push("CI workflow does not run npm ci");
-  }
-  for (const script of REQUIRED_SCRIPTS) {
-    const command = script === "test" ? /\bnpm test\b/ : new RegExp(`\\bnpm run ${script}\\b`);
-    if (!command.test(combined)) {
-      errors.push(`CI workflow does not run the ${script} script`);
+  // The shared Pixel Journey Node CI installs with npm ci and runs the lint,
+  // typecheck, test and build scripts that exist in package.json. Those scripts
+  // are required above, so calling it covers the same checks as inline steps.
+  const usesSharedNodeCi = jobNames.some((jobName) => {
+    const uses = (jobs[jobName] as { uses?: unknown } | undefined)?.uses;
+    return (
+      typeof uses === "string" &&
+      /^pixel-journey\/pixel-journey-standards\/\.github\/workflows\/reusable-node-ci\.yml@/.test(uses)
+    );
+  });
+
+  if (!usesSharedNodeCi) {
+    if (!/\bnpm ci\b/.test(combined)) {
+      errors.push("CI workflow does not run npm ci");
+    }
+    for (const script of REQUIRED_SCRIPTS) {
+      const command = script === "test" ? /\bnpm test\b/ : new RegExp(`\\bnpm run ${script}\\b`);
+      if (!command.test(combined)) {
+        errors.push(`CI workflow does not run the ${script} script`);
+      }
+    }
+  } else {
+    for (const jobName of jobNames) {
+      const inputs = (jobs[jobName] as { with?: Record<string, unknown> } | undefined)?.with ?? {};
+      if (inputs["allow-missing-tests"] === true || inputs["run-test"] === false) {
+        errors.push("CI workflow opts out of running tests");
+      }
+      for (const key of ["run-lint", "run-typecheck", "run-build"]) {
+        if (inputs[key] === false) {
+          errors.push(`CI workflow disables ${key}`);
+        }
+      }
     }
   }
 
