@@ -17,7 +17,7 @@ Thank you for your interest in contributing to Pixel Journey! This document outl
 2. **Follow Standards** — Ensure your work aligns with the 7 Foundational Principles and expected repository shape.
 3. **Use Patterns** — Leverage existing patterns from `PATTERNS.md` where applicable.
 4. **Document** — Add or update educational documentation (layered explanations, examples, rationale).
-5. **Test** — Ensure linting, TypeScript checks, and builds pass.
+5. **Test** — From the repository root run `npm ci`, then `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build`.
 6. **Submit PR** — Use the PR template. It includes a checklist referencing this handbook.
 
 ## AI-Assisted Contributions
